@@ -608,6 +608,15 @@
             margin-top: 0.9rem;
             line-height: 1.5;
         }
+        /* Pole na promo kód je až v pokladně Stripu, ať ho lidi nehledají v košíku */
+        .promo-note {
+            text-align: center;
+            color: #9a9a9a;
+            font-size: 0.85rem;
+            margin-top: 0.9rem;
+            line-height: 1.5;
+        }
+        .promo-note strong { color: #e6e6e6; font-weight: 500; }
         .form-err {
             display: none;
             background: rgba(231, 76, 60, 0.12);
@@ -2174,6 +2183,8 @@
                     <div class="row"><span id="sumShipLabel">Osobní odběr</span><span id="sumShip">0 Kč</span></div>
                     <div class="row total"><span>Celkem</span><span id="sumTotal">333 Kč</span></div>
                 </div>
+
+                <p class="promo-note">Máš <strong>promo kód</strong>? Zadáš ho v dalším kroku, v pokladně do pole „Přidat kód promoakce“.</p>
 
                 <button type="submit" class="btn-primary" id="payButton" data-cta="onanovanky_zaplatit">Zaplatit 333 Kč</button>
                 <div class="form-err" id="orderErr" role="alert"></div>
