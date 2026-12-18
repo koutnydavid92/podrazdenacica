@@ -1101,6 +1101,64 @@
     </div>
 
     <main id="main-content">
+    <!-- CAF 2027 upoutávka START (stejný blok je na /cica-art-fest, /cica-art-fest/media a /drazba, měnit všude) -->
+    <style>
+        .caf27-promo { background: #111111; border-bottom: 2px solid var(--accent-neon); box-shadow: 0 10px 60px rgba(255, 0, 255, 0.22); padding: 8.5rem 1.5rem 3rem; }
+        .caf27-promo-in { max-width: 1040px; margin: 0 auto; display: flex; align-items: center; gap: 2.5rem; }
+        .caf27-promo-goat { flex: 0 0 300px; display: block; }
+        .caf27-promo-goat img { display: block; width: 100%; height: auto; }
+        .caf27-promo-text { flex: 1 1 auto; min-width: 0; }
+        .caf27-promo-kicker { display: inline-block; font-size: 0.85rem; font-weight: 700; letter-spacing: 2px; text-transform: uppercase; color: var(--accent-neon); border: 1px solid var(--accent-neon); border-radius: 999px; padding: 0.35rem 0.9rem; margin: 0 0 1.1rem; }
+        .caf27-promo-title { font-family: 'Archivo Black', sans-serif; font-size: clamp(1.55rem, 7.2vw, 3.4rem); line-height: 1.04; text-transform: uppercase; color: var(--white); margin: 0 0 1rem; }
+        .caf27-promo-title span { display: block; }
+        .caf27-promo-title .pink { color: var(--accent-neon); text-shadow: 0 0 26px rgba(255, 0, 255, 0.55); }
+        .caf27-promo-meta { font-size: 1.15rem; font-weight: 700; color: var(--white); margin: 0 0 0.5rem; }
+        .caf27-promo-note { font-size: 1.05rem; color: var(--text-secondary); margin: 0 0 1.6rem; max-width: 34rem; }
+        .caf27-promo-actions { display: flex; flex-wrap: wrap; align-items: center; gap: 0.9rem 1.4rem; }
+        .caf27-promo-actions .btn-primary { font-size: 1.1rem; padding: 1.05rem 2.2rem; }
+        .caf27-promo-url { color: var(--white); font-weight: 700; text-decoration: underline; text-decoration-color: var(--accent-neon); text-underline-offset: 4px; }
+        .caf27-promo-url:hover { color: var(--accent-neon); }
+        /* úvod stránky pod upoutávkou už nemusí uhýbat pevné hlavičce */
+        .caf27-promo ~ .page-hero { padding-top: 4rem; }
+        @media (max-width: 820px) {
+            .caf27-promo { padding: 5.4rem 1.25rem 2.2rem; }
+            .caf27-promo-in { flex-direction: column; gap: 0.6rem; text-align: center; }
+            .caf27-promo-goat { flex: 0 0 auto; width: 150px; }
+            .caf27-promo-kicker { margin-bottom: 0.8rem; }
+            .caf27-promo-meta { font-size: 1.02rem; }
+            .caf27-promo-note { font-size: 0.98rem; margin-bottom: 1.2rem; }
+            .caf27-promo-note { margin-left: auto; margin-right: auto; }
+            .caf27-promo-actions { flex-direction: column; }
+            .caf27-promo-actions .btn-primary { width: 100%; max-width: 22rem; text-align: center; }
+        }
+    </style>
+    <aside class="caf27-promo" aria-label="Číča Art Fest 2027">
+        <div class="caf27-promo-in">
+            <a class="caf27-promo-goat" href="https://www.cicaartfest.cz/" data-caf27="koza" tabindex="-1" aria-hidden="true">
+                <img src="/images/caf27-koza.webp" alt="" width="600" height="556">
+            </a>
+            <div class="caf27-promo-text">
+                <p class="caf27-promo-kicker">Číča Art Fest 2027</p>
+                <p class="caf27-promo-title"><span>Číča Art Fest</span><span>je zpět.</span><span class="pink">Lupeny kupuj</span><span class="pink">na&nbsp;cicaartfest.cz</span></p>
+                <p class="caf27-promo-meta">Sobota 29. 5. 2027 · Malá Amerika, Brno</p>
+                <p class="caf27-promo-note">Tady je archiv prvního ročníku. Druhý ročník má vlastní web a předprodej už běží.</p>
+                <div class="caf27-promo-actions">
+                    <a class="btn-primary" href="https://www.cicaartfest.cz/#vstupenky" data-caf27="tlacitko">Chci lupen na 2027</a>
+                    <a class="caf27-promo-url" href="https://www.cicaartfest.cz/" data-caf27="adresa">www.cicaartfest.cz</a>
+                </div>
+            </div>
+        </div>
+    </aside>
+    <script>
+        // Měření kliků na upoutávku nového ročníku
+        document.querySelectorAll('.caf27-promo a[data-caf27]').forEach(function (a) {
+            a.addEventListener('click', function () {
+                window.dataLayer = window.dataLayer || [];
+                window.dataLayer.push({ event: 'cta_click', cta_text: 'caf27_promo_' + a.dataset.caf27, cta_type: 'caf27_promo', cta_page: window.location.pathname });
+            });
+        });
+    </script>
+    <!-- CAF 2027 upoutávka END -->
     <style>
         /* Po-festová verze stránky */
         .after-results {
